@@ -32,6 +32,7 @@ import {
   capabilities,
   certifications,
   creativeHabits,
+  experiences,
   journey,
   profileData,
   projects,
@@ -69,11 +70,45 @@ function Reveal({ children, className = '', delayClass = '' }) {
   );
 }
 
+function MagneticButton({ children, className = '', strength = 0.28, ...props }) {
+  const btnRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = btnRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+  };
+
+  const handleMouseLeave = () => {
+    const el = btnRef.current;
+    if (el) el.style.transform = 'translate3d(0, 0, 0)';
+  };
+
+  const Component = props.href ? 'a' : 'button';
+
+  return (
+    <Component
+      ref={btnRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`magnetic-cta ${className}`}
+      {...props}
+    >
+      {children}
+    </Component>
+  );
+}
+
 export default function App() {
   const motionEnabled = true;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(true);
   const [activeFilter, setActiveFilter] = useState('All');
+  const [expandedProjects, setExpandedProjects] = useState({});
   const [openCapability, setOpenCapability] = useState('bi-dax');
   const [selectedProjectModal, setSelectedProjectModal] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -213,6 +248,28 @@ export default function App() {
       {/* Ambient Spotlight */}
       <div className="scene-backdrop" />
 
+      {/* Drifting Aurora Orbs & Subtle Data Grid */}
+      <div
+        className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="ambient-data-grid absolute inset-0 opacity-35" />
+        <div
+          className="aurora-orb-1 absolute -top-32 -left-24 w-[460px] h-[460px] rounded-full blur-[130px] opacity-20"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,140,89,0.55) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          className="aurora-orb-2 absolute top-[45%] -right-32 w-[520px] h-[520px] rounded-full blur-[150px] opacity-15"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(100,149,237,0.45) 0%, transparent 70%)',
+          }}
+        />
+      </div>
+
       {/* Floating Frosted-Glass Pill Navigation */}
       <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6">
         <nav
@@ -241,16 +298,22 @@ export default function App() {
               Work
             </a>
             <a
-              href="#credentials"
-              className="px-3.5 py-1.5 rounded-full hover:bg-white/[0.07] hover:text-[#F1EEE8] transition-all"
-            >
-              Research &amp; Certs
-            </a>
-            <a
               href="#capabilities"
               className="px-3.5 py-1.5 rounded-full hover:bg-white/[0.07] hover:text-[#F1EEE8] transition-all"
             >
               Capabilities
+            </a>
+            <a
+              href="#experience"
+              className="px-3.5 py-1.5 rounded-full hover:bg-white/[0.07] hover:text-[#F1EEE8] transition-all"
+            >
+              Experience
+            </a>
+            <a
+              href="#credentials"
+              className="px-3.5 py-1.5 rounded-full hover:bg-white/[0.07] hover:text-[#F1EEE8] transition-all"
+            >
+              Research &amp; Certs
             </a>
             <a
               href="#journey"
@@ -300,18 +363,25 @@ export default function App() {
               Work
             </a>
             <a
-              href="#credentials"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#FF8C59]"
-            >
-              Research &amp; Certs
-            </a>
-            <a
               href="#capabilities"
               onClick={() => setMobileMenuOpen(false)}
               className="py-1 hover:text-[#FF8C59]"
             >
               Capabilities
+            </a>
+            <a
+              href="#experience"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-1 hover:text-[#FF8C59]"
+            >
+              Experience
+            </a>
+            <a
+              href="#credentials"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-1 hover:text-[#FF8C59]"
+            >
+              Research &amp; Certs
             </a>
             <a
               href="#journey"
@@ -374,7 +444,7 @@ export default function App() {
 
               <ParticleNameReveal motionEnabled={motionEnabled} />
 
-              <p className="font-serif-display text-2xl sm:text-4xl text-[#F1EEE8] leading-tight mb-5">
+              <p className="hero-mask-reveal hero-mask-delay-1 font-serif-display text-2xl sm:text-4xl text-[#F1EEE8] leading-tight mb-5">
                 Turning raw data into{' '}
                 <em className="italic text-[#FF8C59] font-serif-display">
                   clear decisions
@@ -382,27 +452,27 @@ export default function App() {
                 &amp; AI-powered products.
               </p>
 
-              <p className="text-sm sm:text-base text-[#AAA9A4] max-w-xl leading-relaxed mb-8">
+              <p className="hero-mask-reveal hero-mask-delay-2 text-sm sm:text-base text-[#AAA9A4] max-w-xl leading-relaxed mb-8">
                 {profileData.subheadline}
               </p>
 
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
-                <a
+              <div className="hero-mask-reveal hero-mask-delay-3 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
+                <MagneticButton
                   href="#work"
-                  className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#F1EEE8] text-[#030303] text-xs font-semibold uppercase tracking-wider hover:bg-[#FF8C59] transition-colors"
+                  className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#F1EEE8] text-[#030303] text-xs font-semibold uppercase tracking-wider hover:bg-[#FF8C59]"
                 >
                   Explore Selected Work
                   <ArrowDownRight className="w-4 h-4" />
-                </a>
+                </MagneticButton>
 
-                <button
+                <MagneticButton
                   type="button"
                   onClick={() => setResumeOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-full border border-[#FF8C59]/60 bg-[#FF8C59]/10 text-[11px] sm:text-xs font-semibold text-[#FF8C59] hover:bg-[#FF8C59] hover:text-[#030303] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-full border border-[#FF8C59]/60 bg-[#FF8C59]/10 text-[11px] sm:text-xs font-semibold text-[#FF8C59] hover:bg-[#FF8C59] hover:text-[#030303] cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span>Resume (PDF)</span>
-                </button>
+                </MagneticButton>
 
                 <a
                   href={profileData.githubAnalytics}
@@ -566,18 +636,30 @@ export default function App() {
         </div>
 
         {/* REACH / IMPACT STRIP (Slides up over pinned Hero) */}
-        <section className="relative z-20 gutter-box border-b border-[rgba(204,220,245,0.14)] bg-[#070707]">
+        <section className="relative z-20 gutter-box border-b border-[rgba(204,220,245,0.14)] bg-[#070707]/95 backdrop-blur-sm section-beam">
           <Reveal>
             <div className="grid grid-cols-2 lg:grid-cols-4 border-l border-r border-[rgba(204,220,245,0.1)] lg:border-0">
               {profileData.metrics.map((item, idx) => (
                 <div
                   key={idx}
-                  className="py-7 px-4 sm:py-10 sm:px-8 border-b border-r lg:border-b-0 border-[rgba(204,220,245,0.12)] lg:last:border-r-0"
+                  className="group relative py-7 px-4 sm:py-10 sm:px-8 border-b border-r lg:border-b-0 border-[rgba(204,220,245,0.12)] lg:last:border-r-0 hover:bg-white/[0.02] transition-colors duration-300"
                 >
-                  <span className="eyebrow text-[#AAA9A4] block mb-2.5 sm:mb-3">
-                    {item.eyebrow}
-                  </span>
-                  <strong className="font-serif-display text-4xl sm:text-6xl font-normal text-[#F1EEE8] block leading-none mb-2">
+                  <div className="flex items-center justify-between mb-2.5 sm:mb-3">
+                    <span className="eyebrow text-[#AAA9A4]">
+                      {item.eyebrow}
+                    </span>
+                    {/* Mini animated equalizer bars */}
+                    <div className="flex items-end gap-0.5 h-3" aria-hidden="true">
+                      {[0, 1, 2, 3].map((bar) => (
+                        <span
+                          key={bar}
+                          className="eq-bar w-[2px] h-full bg-[#FF8C59]/70 rounded-full"
+                          style={{ animationDelay: `${(idx * 0.2 + bar * 0.15).toFixed(2)}s` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <strong className="font-serif-display text-4xl sm:text-6xl font-normal text-[#F1EEE8] group-hover:text-[#FF8C59] transition-colors duration-300 block leading-none mb-2">
                     {item.value}
                     {item.accent && (
                       <span className="text-[#FF8C59]">{item.accent}</span>
@@ -691,9 +773,8 @@ export default function App() {
                   ? 'DataByRishabh / powerbi-analytics-portfolio'
                   : project.id === 'batman-robotics'
                   ? 'SJCEM · Hardware & Robotics Build'
-                  : project.id === 'vyronix-gym-app'
-                  ? 'vyronix-web.vercel.app'
-                  : 'github.com / risdev18 / relief-hoapilal';
+                  : 'vyronix-web.vercel.app';
+              const isExpanded = Boolean(expandedProjects[project.id]);
 
               return (
                 <Reveal key={project.id} delayClass={`delay-step-${(idx % 3) + 1}`}>
@@ -701,8 +782,8 @@ export default function App() {
                     data-scroll-card
                     className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
                   >
-                    {/* Left: Sleek Browser-Framed Visual with 3D Perspective Tilt */}
-                    <div className="lg:col-span-6 scroll-depth-visual">
+                    {/* Left: Sleek Browser-Framed Visual with 3D Perspective Tilt & Clip-Path Wipe */}
+                    <div className="lg:col-span-6 scroll-depth-visual project-clip-wipe">
                       <TiltCard
                         motionEnabled={motionEnabled}
                         maxTilt={6}
@@ -766,22 +847,76 @@ export default function App() {
                         {project.title}
                       </h3>
 
-                      <p className="text-sm sm:text-base text-[#AAA9A4] leading-relaxed mb-7 max-w-lg">
-                        {project.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2 mb-8">
-                        {project.tags.slice(0, 4).map((tag) => (
-                          <span
-                            key={tag}
-                            className="eyebrow px-2.5 py-1 border border-[rgba(204,220,245,0.14)] bg-white/[0.02] text-[#AAA9A4]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
+                      {/* Primary Focus: What We Solved */}
+                      <div className="mb-6 pl-4 border-l-2 border-[#FF8C59]">
+                        <span className="eyebrow text-[#FF8C59] block mb-1.5">
+                          What We Solved
+                        </span>
+                        <p className="text-sm sm:text-base text-[#F1EEE8]/95 leading-relaxed max-w-lg">
+                          {project.problemSolved || project.description}
+                        </p>
                       </div>
 
+                      {/* Expandable: Tools Used & Technical Details */}
+                      {isExpanded && (
+                        <div className="mb-6 p-4 rounded-xl border border-[rgba(204,220,245,0.12)] bg-white/[0.02] space-y-4">
+                          <div>
+                            <span className="eyebrow text-[#AAA9A4] block mb-2">
+                              Tools &amp; Stack Used
+                            </span>
+                            <div className="flex flex-wrap gap-2">
+                              {project.tags.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="eyebrow px-2.5 py-1 border border-[rgba(255,140,89,0.28)] bg-[#FF8C59]/8 text-[#FF8C59]"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          {project.highlights && project.highlights.length > 0 && (
+                            <div>
+                              <span className="eyebrow text-[#AAA9A4] block mb-2">
+                                Key Implementation Details
+                              </span>
+                              <ul className="space-y-1.5">
+                                {project.highlights.map((item, hIdx) => (
+                                  <li
+                                    key={hIdx}
+                                    className="text-xs text-[#D8D5CE]/90 leading-relaxed flex items-start gap-2"
+                                  >
+                                    <span className="text-[#FF8C59] mt-0.5">›</span>
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap items-center gap-3.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedProjects((prev) => ({
+                              ...prev,
+                              [project.id]: !prev[project.id],
+                            }))
+                          }
+                          aria-expanded={isExpanded}
+                          className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[rgba(204,220,245,0.2)] bg-white/[0.03] text-xs font-semibold uppercase tracking-wider text-[#F1EEE8] hover:border-[#FF8C59] hover:text-[#FF8C59] transition-all duration-300 cursor-pointer"
+                        >
+                          <span>{isExpanded ? 'Show less' : 'View more'}</span>
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-300 ${
+                              isExpanded ? 'rotate-180 text-[#FF8C59]' : ''
+                            }`}
+                          />
+                        </button>
+
                         <a
                           href={project.link}
                           target="_blank"
@@ -813,115 +948,7 @@ export default function App() {
           )}
         </section>
 
-        {/* RESEARCH PUBLICATION & CREDENTIALS (Right after Selected Work!) */}
-        <section
-          id="credentials"
-          className="gutter-box py-24 border-b border-[rgba(204,220,245,0.14)] bg-[#060608]"
-        >
-          <Reveal className="mb-20">
-            <span className="eyebrow text-[#FF8C59] block mb-3">
-              02 / Published Research Paper
-            </span>
-            <h2 className="font-serif-display text-4xl sm:text-5xl text-[#F1EEE8] mb-8">
-              Journal{' '}
-              <span className="italic text-[#AAA9A4]">Publication</span>
-            </h2>
-
-            <div
-              data-scroll-card
-              className="surface-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-            >
-              <div className="lg:col-span-7 scroll-depth-story">
-                <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <span className="eyebrow px-3 py-1 border border-[rgba(255,140,89,0.35)] text-[#FF8C59]">
-                    MAT Journals · Vol. 12, Issue 1 (2026)
-                  </span>
-                  <span className="eyebrow text-[#AAA9A4]">
-                    e-ISSN: 2581-7647
-                  </span>
-                </div>
-
-                <h3 className="font-serif-display text-3xl sm:text-4xl text-[#F1EEE8] leading-snug mb-4">
-                  Statistical Machine Learning-based Odometry Correction for
-                  Cost-effective Indoor Robot Localization
-                </h3>
-
-                <p className="text-sm text-[#AAA9A4] leading-relaxed mb-6">
-                  Presented at the National Level Anveshnam Workshop (3rd Prize)
-                  and published in the Journal of Statistics and Mathematical
-                  Engineering. Replaces expensive 3D LiDAR with Statistical
-                  Machine Learning, Gaussian noise modeling, Fisher&apos;s
-                  Kurtosis, and ArUco vision resets.
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    'Statistical Machine Learning',
-                    'Gaussian Noise Modeling',
-                    "Fisher's Kurtosis",
-                    'ArUco Vision Resets',
-                    'MSE Benchmarking',
-                  ].map((tag) => (
-                    <span
-                      key={tag}
-                      className="eyebrow px-2.5 py-1 border border-[rgba(204,220,245,0.14)] text-[#AAA9A4]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 scroll-depth-visual">
-                <div className="border border-[rgba(204,220,245,0.16)] bg-[#050507] p-2">
-                  <img
-                    src="images/certs/cert-mat-publication.jpg"
-                    alt="MAT Journals Certificate of Publication"
-                    width={900}
-                    height={630}
-                    loading="lazy"
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delayClass="delay-step-2">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-              <div>
-                <span className="eyebrow text-[#FF8C59] block mb-3">
-                  <ScrambleText
-                    text="03 / Credentials"
-                    motionEnabled={motionEnabled}
-                  />
-                </span>
-                <h2 className="font-serif-display text-4xl sm:text-5xl text-[#F1EEE8]">
-                  Certifications
-                </h2>
-              </div>
-              <span className="eyebrow text-[#AAA9A4]">
-                Hover to preview · Click to expand
-              </span>
-            </div>
-
-            <CredentialsVault certifications={certifications} />
-          </Reveal>
-        </section>
-
-        {/* INTERACTIVE 3D KNOWLEDGE GLOBE (Below Certifications) */}
-        <section
-          id="explore-ai"
-          className="gutter-box py-20 border-b border-[rgba(204,220,245,0.14)] bg-[#040406]"
-        >
-          <Reveal>
-            <DataGlobeNetwork
-              onSelectProject={(proj) => setSelectedProjectModal(proj)}
-            />
-          </Reveal>
-        </section>
-
-        {/* CAPABILITIES */}
+        {/* 02 / CAPABILITIES */}
         <section
           id="capabilities"
           className="gutter-box py-24 border-b border-[rgba(204,220,245,0.14)]"
@@ -1004,51 +1031,167 @@ export default function App() {
           </Reveal>
         </section>
 
-        {/* CREATIVE HABITS & CRAFT */}
+        {/* 03 / EXPERIENCE */}
         <section
-          id="habits"
-          className="gutter-box py-24 border-b border-[rgba(204,220,245,0.14)] bg-[#060607]"
+          id="experience"
+          className="gutter-box py-24 border-b border-[rgba(204,220,245,0.14)] section-beam"
         >
           <Reveal>
             <div className="mb-12">
               <span className="eyebrow text-[#FF8C59] block mb-3">
                 <ScrambleText
-                  text="03 / Creative Habits"
+                  text="03 / Experience"
                   motionEnabled={motionEnabled}
                 />
               </span>
               <h2 className="font-serif-display text-4xl sm:text-6xl text-[#F1EEE8]">
-                How I{' '}
-                <span className="font-pixel text-3xl sm:text-5xl text-[#FF8C59] font-normal">
-                  Approach Craft
-                </span>
+                Roles &amp;{' '}
+                <span className="italic text-[#AAA9A4]">Internships</span>
               </h2>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {creativeHabits.map((habit, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {experiences.map((exp, idx) => (
               <Reveal
-                key={habit.index}
+                key={exp.id}
                 delayClass={`delay-step-${idx + 1}`}
                 className="h-full"
               >
-                <div className="surface-card p-6 h-full flex flex-col justify-between">
+                <div className="surface-card p-6 sm:p-7 h-full flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <span className="eyebrow text-[#FF8C59]">
-                        {habit.index}
+                        {exp.company} · {exp.employmentType}
                       </span>
-                      <span className="eyebrow text-[#AAA9A4] border border-[rgba(204,220,245,0.12)] px-2.5 py-0.5">
-                        {habit.tag}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-code text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[rgba(204,220,245,0.14)] text-[#AAA9A4]">
+                          {exp.duration}
+                        </span>
+                        {exp.current && (
+                          <span className="font-mono-code text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF8C59]/12 border border-[#FF8C59]/30 text-[#FF8C59]">
+                            Present
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <h3 className="font-serif-display text-2xl text-[#F1EEE8] mb-3">
-                      {habit.title}
+
+                    <h3 className="font-serif-display text-2xl sm:text-3xl text-[#F1EEE8] mb-1.5">
+                      {exp.role}
                     </h3>
-                    <p className="text-sm text-[#AAA9A4] leading-relaxed">
-                      {habit.detail}
+                    <p className="font-mono-code text-xs text-[#AAA9A4] mb-4">
+                      {exp.period} · {exp.location}
                     </p>
+                    <p className="text-sm text-[#D8D5CE]/90 leading-relaxed mb-4">
+                      {exp.summary}
+                    </p>
+
+                    <ul className="space-y-1.5 mb-5">
+                      {exp.highlights.map((item, hIdx) => (
+                        <li
+                          key={hIdx}
+                          className="text-xs text-[#AAA9A4] leading-relaxed flex items-start gap-2"
+                        >
+                          <span className="text-[#FF8C59] mt-0.5">›</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Graphical Telemetry / Sprint Representation */}
+                    <div className="mb-5 p-3.5 rounded-xl border border-[rgba(204,220,245,0.1)] bg-[#07070A]">
+                      {exp.id === 'edvyro-data-analytics-intern' ? (
+                        <div>
+                          <div className="flex items-center justify-between text-[10px] font-mono-code text-[#AAA9A4] mb-2">
+                            <span className="uppercase tracking-wider text-[#FF8C59]">
+                              15-Day Sprint · 4 Guided Tasks
+                            </span>
+                            <span>Dec 27 → Jan 11</span>
+                          </div>
+                          <svg
+                            viewBox="0 0 260 28"
+                            className="w-full h-7"
+                            aria-hidden="true"
+                          >
+                            <line
+                              x1="14"
+                              y1="14"
+                              x2="246"
+                              y2="14"
+                              stroke="rgba(204,220,245,0.18)"
+                              strokeWidth="2"
+                            />
+                            <line
+                              x1="14"
+                              y1="14"
+                              x2="246"
+                              y2="14"
+                              stroke="#FF8C59"
+                              strokeWidth="2"
+                              className="svg-dash-flow"
+                            />
+                            {[14, 91, 169, 246].map((cx, nodeIdx) => (
+                              <g key={cx}>
+                                <circle
+                                  cx={cx}
+                                  cy="14"
+                                  r="5"
+                                  fill={nodeIdx === 0 ? '#FF8C59' : '#0B0B0E'}
+                                  stroke="#FF8C59"
+                                  strokeWidth="1.8"
+                                />
+                                <text
+                                  x={cx}
+                                  y="26"
+                                  textAnchor="middle"
+                                  fill="#AAA9A4"
+                                  fontSize="6.5"
+                                  fontFamily="JetBrains Mono, monospace"
+                                >
+                                  T0{nodeIdx + 1}
+                                </text>
+                              </g>
+                            ))}
+                          </svg>
+                        </div>
+                      ) : (
+                        <div className="flex items-center justify-between gap-4">
+                          <div>
+                            <span className="block font-mono-code text-[10px] uppercase tracking-wider text-[#FF8C59]">
+                              Campus Outreach Signal
+                            </span>
+                            <span className="text-[11px] text-[#AAA9A4]">
+                              Active community &amp; brand growth
+                            </span>
+                          </div>
+                          <div className="flex items-end gap-1 h-7" aria-hidden="true">
+                            {[0.4, 0.75, 0.55, 0.95, 0.65, 0.85, 0.5, 0.9].map(
+                              (h, bIdx) => (
+                                <span
+                                  key={bIdx}
+                                  className="eq-bar w-1.5 bg-[#FF8C59] rounded-t-sm"
+                                  style={{
+                                    height: `${Math.round(h * 100)}%`,
+                                    animationDelay: `${bIdx * 0.14}s`,
+                                  }}
+                                />
+                              )
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-[rgba(204,220,245,0.08)]">
+                    {exp.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="font-mono-code text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.03] border border-[rgba(204,220,245,0.12)] text-[#AAA9A4]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </Reveal>
@@ -1056,7 +1199,103 @@ export default function App() {
           </div>
         </section>
 
-        {/* EDUCATION & JOURNEY (Self-Drawing Scroll Timeline) */}
+        {/* 04 / RESEARCH PUBLICATION & CREDENTIALS */}
+        <section
+          id="credentials"
+          className="gutter-box py-24 border-b border-[rgba(204,220,245,0.14)] bg-[#060608]"
+        >
+          <Reveal className="mb-20">
+            <span className="eyebrow text-[#FF8C59] block mb-3">
+              04 / Published Research Paper
+            </span>
+            <h2 className="font-serif-display text-4xl sm:text-5xl text-[#F1EEE8] mb-8">
+              Journal{' '}
+              <span className="italic text-[#AAA9A4]">Publication</span>
+            </h2>
+
+            <div
+              data-scroll-card
+              className="surface-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            >
+              <div className="lg:col-span-7 scroll-depth-story">
+                <div className="flex flex-wrap items-center gap-3 mb-4">
+                  <span className="eyebrow px-3 py-1 border border-[rgba(255,140,89,0.35)] text-[#FF8C59]">
+                    MAT Journals · Vol. 12, Issue 1 (2026)
+                  </span>
+                  <span className="eyebrow text-[#AAA9A4]">
+                    e-ISSN: 2581-7647
+                  </span>
+                </div>
+
+                <h3 className="font-serif-display text-3xl sm:text-4xl text-[#F1EEE8] leading-snug mb-4">
+                  Statistical Machine Learning-based Odometry Correction for
+                  Cost-effective Indoor Robot Localization
+                </h3>
+
+                <p className="text-sm text-[#AAA9A4] leading-relaxed mb-6">
+                  Presented at the National Level Anveshnam Workshop (3rd Prize)
+                  and published in the Journal of Statistics and Mathematical
+                  Engineering. Replaces expensive 3D LiDAR with Statistical
+                  Machine Learning, Gaussian noise modeling, Fisher&apos;s
+                  Kurtosis, and ArUco vision resets.
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    'Statistical Machine Learning',
+                    'Gaussian Noise Modeling',
+                    "Fisher's Kurtosis",
+                    'ArUco Vision Resets',
+                    'MSE Benchmarking',
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="eyebrow px-2.5 py-1 border border-[rgba(204,220,245,0.14)] text-[#AAA9A4]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 scroll-depth-visual">
+                <div className="border border-[rgba(204,220,245,0.16)] bg-[#050507] p-2">
+                  <img
+                    src="images/certs/cert-mat-publication.jpg"
+                    alt="MAT Journals Certificate of Publication"
+                    width={900}
+                    height={630}
+                    loading="lazy"
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delayClass="delay-step-2">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <span className="eyebrow text-[#FF8C59] block mb-3">
+                  <ScrambleText
+                    text="04 / Credentials"
+                    motionEnabled={motionEnabled}
+                  />
+                </span>
+                <h2 className="font-serif-display text-4xl sm:text-5xl text-[#F1EEE8]">
+                  Certifications
+                </h2>
+              </div>
+              <span className="eyebrow text-[#AAA9A4]">
+                Hover to preview · Click to expand
+              </span>
+            </div>
+
+            <CredentialsVault certifications={certifications} />
+          </Reveal>
+        </section>
+
+        {/* 05 / EDUCATION & JOURNEY (Self-Drawing Scroll Timeline) */}
         <section
           id="journey"
           ref={journeyRef}
@@ -1064,7 +1303,7 @@ export default function App() {
         >
           <Reveal>
             <span className="eyebrow text-[#FF8C59] block mb-3">
-              06 / Background
+              05 / Background
             </span>
             <h2 className="font-serif-display text-4xl sm:text-5xl text-[#F1EEE8] mb-10">
               Education &amp;{' '}
@@ -1118,6 +1357,130 @@ export default function App() {
               })}
             </div>
           </Reveal>
+        </section>
+
+        {/* 06 / INTERACTIVE 3D KNOWLEDGE GLOBE */}
+        <section
+          id="explore-ai"
+          className="gutter-box py-20 border-b border-[rgba(204,220,245,0.14)] bg-[#040406]"
+        >
+          <Reveal>
+            <span className="eyebrow text-[#FF8C59] block mb-4">
+              <ScrambleText
+                text="06 / Knowledge Globe"
+                motionEnabled={motionEnabled}
+              />
+            </span>
+            <DataGlobeNetwork
+              onSelectProject={(proj) => setSelectedProjectModal(proj)}
+            />
+          </Reveal>
+        </section>
+
+        {/* 07 / CREATIVE HABITS & CRAFT */}
+        <section
+          id="habits"
+          className="gutter-box py-24 border-b border-[rgba(204,220,245,0.14)] bg-[#060607] section-beam"
+        >
+          <Reveal>
+            <div className="mb-12">
+              <span className="eyebrow text-[#FF8C59] block mb-3">
+                <ScrambleText
+                  text="07 / Creative Habits"
+                  motionEnabled={motionEnabled}
+                />
+              </span>
+              <h2 className="font-serif-display text-4xl sm:text-6xl text-[#F1EEE8]">
+                How I{' '}
+                <span className="font-pixel text-3xl sm:text-5xl text-[#FF8C59] font-normal">
+                  Approach Craft
+                </span>
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {creativeHabits.map((habit, idx) => (
+              <Reveal
+                key={habit.index}
+                delayClass={`delay-step-${idx + 1}`}
+                className="h-full"
+              >
+                <div className="surface-card p-6 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="eyebrow text-[#FF8C59]">
+                        {habit.index}
+                      </span>
+                      <span className="eyebrow text-[#AAA9A4] border border-[rgba(204,220,245,0.12)] px-2.5 py-0.5">
+                        {habit.tag}
+                      </span>
+                    </div>
+
+                    {/* Animated Graphical Data Glyph */}
+                    <div
+                      className="mb-5 h-12 flex items-center px-3 rounded-lg bg-[#09090C] border border-[rgba(204,220,245,0.08)]"
+                      aria-hidden="true"
+                    >
+                      {idx === 0 && (
+                        <svg viewBox="0 0 120 32" className="w-full h-8">
+                          <line x1="20" y1="16" x2="60" y2="8" stroke="#FF8C59" strokeWidth="1.4" className="svg-dash-flow" />
+                          <line x1="20" y1="16" x2="60" y2="24" stroke="#FF8C59" strokeWidth="1.4" className="svg-dash-flow" />
+                          <line x1="60" y1="8" x2="100" y2="16" stroke="rgba(204,220,245,0.4)" strokeWidth="1.4" />
+                          <line x1="60" y1="24" x2="100" y2="16" stroke="rgba(204,220,245,0.4)" strokeWidth="1.4" />
+                          <circle cx="20" cy="16" r="4" fill="#FF8C59" />
+                          <circle cx="60" cy="8" r="3.5" fill="#09090C" stroke="#FF8C59" strokeWidth="1.4" />
+                          <circle cx="60" cy="24" r="3.5" fill="#09090C" stroke="#FF8C59" strokeWidth="1.4" />
+                          <circle cx="100" cy="16" r="4" fill="#F1EEE8" />
+                        </svg>
+                      )}
+                      {idx === 1 && (
+                        <svg viewBox="0 0 120 32" className="w-full h-8">
+                          <polyline
+                            fill="none"
+                            stroke="#FF8C59"
+                            strokeWidth="1.8"
+                            points="6,26 28,20 48,23 70,11 92,14 114,5"
+                            className="svg-dash-flow"
+                          />
+                          <circle cx="114" cy="5" r="3.5" fill="#FF8C59" />
+                        </svg>
+                      )}
+                      {idx === 2 && (
+                        <svg viewBox="0 0 120 32" className="w-full h-8">
+                          <path
+                            d="M 4 16 Q 20 4, 36 16 T 68 16 T 100 16 T 116 16"
+                            fill="none"
+                            stroke="#FF8C59"
+                            strokeWidth="1.8"
+                            className="svg-dash-flow"
+                          />
+                          <circle cx="68" cy="16" r="3" fill="#F1EEE8" />
+                        </svg>
+                      )}
+                      {idx === 3 && (
+                        <svg viewBox="0 0 120 32" className="w-full h-8">
+                          <line x1="12" y1="22" x2="108" y2="22" stroke="rgba(204,220,245,0.28)" strokeWidth="1.5" />
+                          <path d="M 36 22 C 48 22, 48 9, 62 9 L 94 9" fill="none" stroke="#FF8C59" strokeWidth="1.6" className="svg-dash-flow" />
+                          <circle cx="16" cy="22" r="3" fill="#AAA9A4" />
+                          <circle cx="36" cy="22" r="3" fill="#FF8C59" />
+                          <circle cx="68" cy="9" r="3" fill="#FF8C59" />
+                          <circle cx="94" cy="9" r="3.5" fill="#F1EEE8" />
+                        </svg>
+                      )}
+                    </div>
+
+                    <h3 className="font-serif-display text-2xl text-[#F1EEE8] mb-3">
+                      {habit.title}
+                    </h3>
+                    <p className="text-sm text-[#AAA9A4] leading-relaxed">
+                      {habit.detail}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </section>
 
         {/* CONTACT / EDITORIAL FOOTER */}

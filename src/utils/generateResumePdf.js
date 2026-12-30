@@ -116,10 +116,29 @@ export function downloadResumePdf() {
   );
 
   y -= 4;
-  addText('AI-Assisted Product Concepts - Vyronix & Relief Hospital (2026)', 45, 10, 'F2');
+  addText('AI-Assisted Product Concept - Vyronix (2026)', 45, 10, 'F2');
   y -= 13;
   addParagraph(
-    '- Designed fitness telemetry flows (Vyronix) and normalized healthcare data schemas (Relief Hospital) using AI-assisted workflows.',
+    '- Designed fitness telemetry flows (Vyronix) using AI-assisted workflows to map user goals and splits into workout metrics.',
+    52,
+    9,
+    90
+  );
+
+  // Experience
+  addSectionHeading('EXPERIENCE');
+  addText('Data Analytics Intern - EdVyro (27 Dec 2026 - 11 Jan 2027 | 15 Days, Remote)', 45, 9.5, 'F2');
+  y -= 12;
+  addParagraph(
+    '- 15-day virtual Data Analytics internship completing 4 guided tasks for portfolio-ready analytics work.',
+    52,
+    9,
+    90
+  );
+  addText('Campus Ambassador - CampusCrew (Dec 2026 - Present | Part-time, Remote)', 45, 9.5, 'F2');
+  y -= 12;
+  addParagraph(
+    '- Leading campus outreach, student engagement, and brand ambassador programs.',
     52,
     9,
     90

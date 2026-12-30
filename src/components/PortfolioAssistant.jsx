@@ -19,12 +19,10 @@ function answerPortfolioQuery(rawQuery) {
   const q = rawQuery.toLowerCase().trim();
 
   if (q.includes('sql') || q.includes('database') || q.includes('erd') || q.includes('schema')) {
-    const relief = projects.find((p) => p.id === 'relief-hospital');
     const ecom = projects.find((p) => p.id === 'ecommerce-powerbi');
     return {
-      text: `Rishabh's strongest relational data & SQL-aligned work is **${relief.title}** (${relief.subtitle}), mapping 1-to-Many joins across Patients, Doctors, and Appointments. His **${ecom.title}** project also links OrdersTable, ProductsTable, and DateTable across 1,425 orders.`,
+      text: `Rishabh's strongest relational data & modeling work is **${ecom.title}** (${ecom.subtitle}), linking OrdersTable, ProductsTable, and DateTable across 1,425 orders, alongside SQL practice (SELECT, GROUP BY, JOINs, and aggregations).`,
       links: [
-        { label: 'Relief Hospital Repo', url: relief.link },
         { label: 'Power BI Analytics Repo', url: ecom.link },
       ],
     };

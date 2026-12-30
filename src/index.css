@@ -92,17 +92,20 @@ body.custom-cursor-active * {
 .reveal-block {
   overflow: visible;
   transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .motion-enabled .reveal-hidden {
   opacity: 0;
   transform: translate3d(0, 32px, 0) scale(0.97);
+  filter: blur(6px);
 }
 
 .motion-enabled .reveal-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
 }
 
 /* Scroll-scrubbed depth only on desktop (lg+) so mobile stacks cleanly */
@@ -340,6 +343,252 @@ body.custom-cursor-active * {
 
 .motion-enabled .pipeline-pulse {
   animation: pipelineSweep 1.8s ease-out infinite;
+}
+
+/* =========================================================
+   ENHANCED MOTION, AURORA ORBS, SHEEN & GRAPHICAL FLOWS
+   ========================================================= */
+
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-4%, 4%, 0) scale(0.95);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes equalizerPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gradientShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes beamScan {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.aurora-orb-1 {
+  animation: auroraDrift 18s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  animation: auroraDrift 24s ease-in-out infinite reverse;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.svg-dash-flow {
+  stroke-dasharray: 5 4;
+  animation: dashFlow 1.6s linear infinite;
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: equalizerPulse 1.4s ease-in-out infinite;
+}
+
+.gradient-text-shimmer {
+  background: linear-gradient(90deg, #f1eee8 0%, #ff8c59 45%, #ffd2b8 65%, #f1eee8 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShimmer 6s ease infinite;
+}
+
+/* Interactive Surface Card Elevation & Sheen */
+.surface-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.surface-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 140, 89, 0.08) 48%,
+    rgba(255, 255, 255, 0.05) 52%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.surface-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 140, 89, 0.38);
+  box-shadow: 0 20px 45px -18px rgba(255, 140, 89, 0.16);
+}
+
+.surface-card:hover::after {
+  transform: translateX(120%);
+}
+
+/* Ambient Data Grid Backdrop */
+.ambient-data-grid {
+  background-image: radial-gradient(rgba(204, 220, 245, 0.11) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Section glowing scan line */
+.section-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-beam::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff8c59, transparent);
+  animation: beamScan 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* =========================================================
+   CLIP-PATH WIPE, MASKED SLIDE & MAGNETIC PULL
+   ========================================================= */
+
+@keyframes clipMaskedSlide {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 26px, 0);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-mask-reveal {
+  animation: clipMaskedSlide 750ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.hero-mask-delay-1 {
+  animation-delay: 520ms;
+}
+
+.hero-mask-delay-2 {
+  animation-delay: 610ms;
+}
+
+.hero-mask-delay-3 {
+  animation-delay: 700ms;
+}
+
+/* Project visual clip-path wipe on scroll into view */
+.project-clip-wipe {
+  transition: clip-path 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.motion-enabled .reveal-hidden .project-clip-wipe {
+  clip-path: inset(0 100% 0 0);
+  transform: scale(1.04);
+}
+
+.motion-enabled .reveal-visible .project-clip-wipe {
+  clip-path: inset(0 0% 0 0);
+  transform: scale(1);
+}
+
+/* Magnetic pull CTA smoothing */
+.magnetic-cta {
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+  will-change: transform;
+}
+
+/* Strict accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    display: none !important;
+  }
+  .hero-mask-reveal,
+  .aurora-orb-1,
+  .aurora-orb-2,
+  .animate-float-slow,
+  .svg-dash-flow,
+  .eq-bar,
+  .gradient-text-shimmer,
+  .pipeline-pulse,
+  .section-beam::before {
+    animation: none !important;
+  }
+  .motion-enabled .reveal-hidden,
+  .motion-enabled .reveal-hidden .project-clip-wipe,
+  .motion-enabled .reveal-hidden .divider-wipe {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .surface-card,
+  .magnetic-cta,
+  .project-clip-wipe,
+  .reveal-block {
+    transition: none !important;
+  }
 }
 
 /* Clean 1-page PDF Print styling for ResumeModal */

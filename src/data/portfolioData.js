@@ -23,7 +23,7 @@ export const profileData = {
       eyebrow: 'RESEARCH',
     },
     {
-      value: '04',
+      value: '03',
       accent: '',
       label: 'Data, AI & Hardware Engineering Builds',
       eyebrow: 'SELECTED WORK',
@@ -50,6 +50,8 @@ export const projects = [
     badge: 'Flagship BI Case Study',
     title: 'E-Commerce Sales & Business Performance',
     subtitle: 'Power BI · Jan 2024 – Nov 2025 · 3.35M Revenue · 35.83% Margin',
+    problemSolved:
+      'Solved fragmented e-commerce sales & margin visibility by unifying 1,425 orders across 300 customers into one executive Power BI model—surfacing 3.35M revenue, 1.26M net profit (35.83% margin), and pinpointing Home & Kitchen as the top revenue driver while Fashion led in profit margin.',
     description:
       'Designed and modeled an executive Power BI report analyzing 1,425 completed orders across 300 customers. Surfaces monthly revenue velocity, category-level profit margins, and top-performing SKUs.',
     highlights: [
@@ -74,6 +76,8 @@ export const projects = [
     badge: 'Hardware & Embedded Build',
     title: 'Batman-Inspired Autonomous Robotics Car',
     subtitle: 'Arduino · Dual DC & Servo Motors · OLED Expressions',
+    problemSolved:
+      'Solved multi-actuator coordination and real-time visual feedback on a compact 3-wheel robotic chassis by integrating dual DC geared motors, dual servo arms, and a custom OLED expression display in a 4-member engineering team.',
     description:
       'Collaborated as a 4-member engineering team to design and assemble a Batmobile-inspired three-wheel robotic car featuring dual DC geared motors, dual servo arms, and a custom OLED expression display.',
     highlights: [
@@ -92,6 +96,8 @@ export const projects = [
     badge: 'AI Workflow (Antigravity)',
     title: 'Vyronix / Prana AI — Fitness Telemetry Engine',
     subtitle: 'AI Logic Flow · Structured Prompting & Workout Metrics',
+    problemSolved:
+      'Solved unstructured workout planning by translating user goals, training splits, and recovery inputs into automated workout volume and calorie telemetry—deployed live on Vercel to validate end-to-end user data flow.',
     description:
       'Built using AI-assisted workflows (Antigravity) to explore how structured user inputs (goals, splits, recovery) map to personalized workout volume and calorie telemetry.',
     highlights: [
@@ -104,25 +110,6 @@ export const projects = [
     visualType: 'vyronix-pipeline',
     link: 'https://vyronix-web.vercel.app/',
     linkLabel: 'Inspect Live Concept',
-  },
-  {
-    id: 'relief-hospital',
-    category: 'SaaS & Web Apps',
-    badge: 'AI Workflow (Antigravity)',
-    title: 'Relief Hospital — Healthcare Data Schema',
-    subtitle: 'Relational Modeling · Patient & Appointment Architecture',
-    description:
-      'Explored healthcare operations modeling using AI-assisted development (Antigravity), structuring normalized entities for patients, doctors, and appointment triage.',
-    highlights: [
-      'Mapped 1-to-Many relational joins across Patients, Doctors, and Appointments tables',
-      'Structured operational KPIs around appointment queues and doctor slot utilization',
-      'Focused on data structure and problem-solving rather than manual UI engineering',
-    ],
-    tags: ['Data Modeling', 'ERD Logic', 'Healthcare Analytics', 'Antigravity'],
-    image: 'images/relief-preview.jpg',
-    visualType: 'relief-erd',
-    link: 'https://github.com/risdev18/relief-hoapilal',
-    linkLabel: 'View Repository',
   },
 ];
 
@@ -152,7 +139,7 @@ export const capabilities = [
     tagline: 'Using modern AI tools to go from idea to deployed product fast.',
     skills: ['Prompt Engineering', 'Large Language Models', 'Antigravity AI Workflows', 'Product Scoping'],
     details:
-      'Strong focus on AI fundamentals and prompt engineering — leveraging AI agents to prototype and ship full web concepts like Vyronix and Relief Hospital while understanding product logic.',
+      'Strong focus on AI fundamentals and prompt engineering — leveraging AI agents to prototype and ship full web concepts like Vyronix while understanding product logic.',
   },
   {
     id: 'digital-growth',
@@ -189,6 +176,43 @@ export const journey = [
     description:
       'Pursuing undergraduate studies in Data Science, focusing on Business Intelligence, Power BI, SQL, C/C++, and AI/ML exploration.',
     current: true,
+  },
+];
+
+export const experiences = [
+  {
+    id: 'edvyro-data-analytics-intern',
+    role: 'Data Analytics Intern',
+    company: 'EdVyro',
+    employmentType: 'Internship',
+    period: '27 Dec 2026 – 11 Jan 2027',
+    duration: '15 Days',
+    location: 'Boisar · Remote',
+    current: true,
+    summary:
+      'Virtual Data Analytics internship (15 days) centered on completing 4 guided tasks designed to build practical, portfolio-ready analytics work.',
+    highlights: [
+      '15-day structured virtual internship focused on applied data analytics',
+      'Completing 4 guided tasks to deliver practical, portfolio-ready work',
+    ],
+    skills: ['Data Analytics', 'Guided Tasks', 'Portfolio Deliverables'],
+  },
+  {
+    id: 'campuscrew-ambassador',
+    role: 'Campus Ambassador',
+    company: 'CampusCrew',
+    employmentType: 'Part-time',
+    period: 'Dec 2026 – Present',
+    duration: 'Ongoing',
+    location: 'Remote',
+    current: true,
+    summary:
+      'Representing CampusCrew on campus, driving student engagement and supporting brand ambassador programs.',
+    highlights: [
+      'Leading campus outreach and student community engagement',
+      'Executing brand ambassador programs and campus initiatives',
+    ],
+    skills: ['Brand Ambassador Programs', 'Brand Ambassadorship', 'Community Outreach'],
   },
 ];
 

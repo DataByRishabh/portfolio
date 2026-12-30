@@ -183,17 +183,64 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <div className="sm:col-span-9">
                   <div className="flex flex-wrap justify-between items-baseline gap-1">
                     <h3 className="text-[13px] font-bold text-[#111111]">
-                      AI-Assisted Product Concepts — Vyronix &amp; Relief Hospital
+                      AI-Assisted Product Concept — Vyronix
                     </h3>
                     <span className="text-[11px] italic text-[#444444]">
-                      github.com/risdev18
+                      vyronix-web.vercel.app
                     </span>
                   </div>
                   <ul className="list-disc pl-4 mt-1 space-y-0.5 text-[11.5px] leading-[1.45] text-[#222222]">
                     <li>
-                      Designed fitness telemetry flows (Vyronix) and normalized healthcare data schemas (Relief Hospital) using AI-assisted workflows (Antigravity).
+                      Designed fitness telemetry flows (Vyronix) using AI-assisted workflows (Antigravity) to map user inputs into workout volume and calorie metrics.
                     </li>
                   </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* EXPERIENCE */}
+          <section className="py-4 border-b-[1.5px] border-[#111111]">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#111111] mb-3">
+              EXPERIENCE
+            </h2>
+
+            <div className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div className="sm:col-span-3 text-[11px] text-[#444444]">
+                  Dec 2026 – Jan 2027 (15 Days)
+                </div>
+                <div className="sm:col-span-9">
+                  <div className="flex flex-wrap justify-between items-baseline gap-1">
+                    <h3 className="text-[13px] font-bold text-[#111111]">
+                      Data Analytics Intern — EdVyro
+                    </h3>
+                    <span className="text-[11px] italic text-[#444444]">
+                      Internship · Remote
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11.5px] leading-[1.45] text-[#222222]">
+                    15-day virtual Data Analytics internship (27 Dec 2026 – 11 Jan 2027) focused on 4 guided tasks for practical, portfolio-ready analytics work.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div className="sm:col-span-3 text-[11px] text-[#444444]">
+                  Dec 2026 – Present
+                </div>
+                <div className="sm:col-span-9">
+                  <div className="flex flex-wrap justify-between items-baseline gap-1">
+                    <h3 className="text-[13px] font-bold text-[#111111]">
+                      Campus Ambassador — CampusCrew
+                    </h3>
+                    <span className="text-[11px] italic text-[#444444]">
+                      Part-time · Remote
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11.5px] leading-[1.45] text-[#222222]">
+                    Driving student engagement, campus outreach, and brand ambassador initiatives.
+                  </p>
                 </div>
               </div>
             </div>
